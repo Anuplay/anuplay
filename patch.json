@@ -1,1 +1,30 @@
-[]
+[
+ {
+  "find": "function kW({p:i,go:u}){let[t,$]=(0,hi.useState)(-1),[l,c]=(0,hi.useState)(\"\"),",
+  "replace": "function kW({p:i,go:u}){let[t,$]=(0,hi.useState)(-1),[l,c]=(0,hi.useState)(\"\"),[bd,sbd]=(0,hi.useState)(35),[dy,sdy]=(0,hi.useState)(1),"
+ },
+ {
+  "find": "a=t>=0?i.v[t]:null,",
+  "replace": "a=t>=0?i.v[t]:null,tk=i.id===10050,bn=Number(bd),bok=Number.isInteger(bn)&&bn>=35&&bn<=5e3&&bn%5===0,md=bok?Math.min(7,Math.ceil(bn/35)):1,de=Math.min(dy,md),"
+ },
+ {
+  "find": "M=i.wa?b4(`",
+  "replace": "M=tk?b4(`\\u0623\\u0647\\u0644\\u0627\\u064B ${Ii}\\u060C \\u0639\\u0627\\u064A\\u0632 \\u0623\\u0637\\u0644\\u0628:\n${i.n}\n\\u0627\\u0644\\u0645\\u064A\\u0632\\u0627\\u0646\\u064A\\u0629: ${bn} \\u062C\\u0646\\u064A\\u0647\n\\u0639\\u062F\\u062F \\u0627\\u0644\\u0623\\u064A\\u0627\\u0645: ${de}${l.trim()?`\n\\u0627\\u0644\\u062D\\u0633\\u0627\\u0628: ${l.trim()}`:\"\"}`):i.wa?b4(`"
+ },
+ {
+  "find": "(0,f.jsx)(\"div\",{className:\"an-price big\",children:i.from?",
+  "replace": "(0,f.jsx)(\"div\",{className:\"an-price big\",children:tk&&bok?$u(bn):i.from?"
+ },
+ {
+  "find": "(0,f.jsx)(\"p\",{className:\"an-note\",children:i.from?",
+  "replace": "(0,f.jsx)(\"p\",{className:\"an-note\",children:tk?\"\\u0627\\u062E\\u062A\\u0627\\u0631 \\u0627\\u0644\\u0645\\u064A\\u0632\\u0627\\u0646\\u064A\\u0629 \\u0648\\u0639\\u062F\\u062F \\u0623\\u064A\\u0627\\u0645 \\u0627\\u0644\\u062A\\u0631\\u0648\\u064A\\u062C\\u060C \\u0648\\u0628\\u0639\\u062F\\u0647\\u0627 \\u0627\\u0637\\u0644\\u0628 \\u0639\\u0628\\u0631 \\u0648\\u0627\\u062A\\u0633\\u0627\\u0628.\":i.from?"
+ },
+ {
+  "find": "e?(0,f.jsxs)(\"label\",{className:\"an-field\",children:[(0,f.jsx)(\"span\",{children:\"\\u064A\\u0648\\u0632\\u0631 \\u0627\\u0644\\u062D\\u0633\\u0627\\u0628",
+  "replace": "tk?(0,f.jsxs)(\"div\",{children:[(0,f.jsxs)(\"label\",{className:\"an-field\",children:[(0,f.jsx)(\"span\",{children:\"\\u0627\\u0644\\u0645\\u064A\\u0632\\u0627\\u0646\\u064A\\u0629 (\\u062C\\u0646\\u064A\\u0647)\"}),(0,f.jsx)(\"input\",{dir:\"ltr\",type:\"number\",inputMode:\"numeric\",min:35,max:5e3,step:5,value:bd,onChange:s=>sbd(s.target.value),placeholder:\"35\"})]}),(0,f.jsxs)(\"label\",{className:\"an-field\",children:[(0,f.jsx)(\"span\",{children:\"\\u0639\\u062F\\u062F \\u0623\\u064A\\u0627\\u0645 \\u0627\\u0644\\u062A\\u0631\\u0648\\u064A\\u062C\"}),(0,f.jsx)(\"select\",{value:de,onChange:s=>sdy(Number(s.target.value)),style:{background:\"var(--card)\",border:\"1px solid var(--line)\",color:\"var(--ink)\",borderRadius:\"10px\",padding:\"11px 12px\",font:\"inherit\"},children:Array.from({length:md},(s,E)=>(0,f.jsx)(\"option\",{value:E+1,children:E+1},E))})]}),bok?null:(0,f.jsx)(\"p\",{className:\"an-note\",children:\"\\u0627\\u0643\\u062A\\u0628 \\u0645\\u064A\\u0632\\u0627\\u0646\\u064A\\u0629 \\u0645\\u0646 35 \\u0644\\u062D\\u062F 5000 \\u062C\\u0646\\u064A\\u0647\\u060C \\u0628\\u0632\\u064A\\u0627\\u062F\\u0627\\u062A 5 \\u062C\\u0646\\u064A\\u0647.\"})]}):null,e?(0,f.jsxs)(\"label\",{className:\"an-field\",children:[(0,f.jsx)(\"span\",{children:\"\\u064A\\u0648\\u0632\\u0631 \\u0627\\u0644\\u062D\\u0633\\u0627\\u0628"
+ },
+ {
+  "find": "className:\"an-btn lg\"+(!i.wa&&!a?\" is-off\":\"\"),href:!i.wa&&!a?void 0:M,target:\"_blank\",rel:\"noopener noreferrer\",\"aria-disabled\":!i.wa&&!a,",
+  "replace": "className:\"an-btn lg\"+((!i.wa&&!a)||(tk&&!bok)?\" is-off\":\"\"),href:(!i.wa&&!a)||(tk&&!bok)?void 0:M,target:\"_blank\",rel:\"noopener noreferrer\",\"aria-disabled\":(!i.wa&&!a)||(tk&&!bok),"
+ }
+]
