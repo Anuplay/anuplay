@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>سحب الأسبوع | Anuplay</title>
+<style>
+:root{--bg:#0b0707;--blue2:#ff6f3c;--blue3:#a82508;--blue:#d6350f;--card2:#211210;--card:#170c0a;--ink:#fff;--line:#3d1b12}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic",system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;line-height:1.6;min-height:100vh}
+main{max-width:480px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:25px;margin:8px 0 4px;text-align:center}
+.sub{text-align:center;margin:0 0 16px;opacity:.75;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:13px 12px;font:inherit;font-size:18px;text-align:left}
+input:focus{outline:2px solid var(--blue)}
+input::placeholder{color:#fff;opacity:.5}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--blue2),var(--blue));color:#fff;border:0;border-radius:10px;padding:13px 14px;font:inherit;font-weight:700;font-size:18px;cursor:pointer;min-height:52px;margin-top:14px}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:wait;filter:none}
+.out{margin-top:16px;text-align:center;border-radius:12px;padding:16px;display:none}
+.out.show{display:block}
+.out .big{font-size:24px;font-weight:800}
+.out .mask{direction:ltr;unicode-bidi:isolate;font-size:20px;margin-top:6px;opacity:.9}
+.out.ok{background:#102414;border:1px solid #2a7a3a}
+.out.ok .big{color:#5be07a}
+.out.no{background:var(--card2);border:1px solid var(--line)}
+.out.no .big{color:var(--blue2)}
+.out.bad{background:var(--card2);border:1px solid var(--line);color:#ffb59c}
+.note{text-align:center;font-size:12px;opacity:.55;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>🎁 سحب الأسبوع</h1>
+<p class="sub">اكتب رقم موبايلك اللي اشتريت بيه وشوف لو انت في السحب.</p>
+<form class="card" id="f" novalidate>
+<label for="ph">رقم الموبايل</label>
+<input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01012345678">
+<button class="btn" id="go" type="submit">اتأكد</button>
+<div class="out" id="out" role="status" aria-live="polite"></div>
+</form>
+<p class="note">الصفحة للقراءة بس. الرقم بيتشفّر على جهازك ومبيتبعتش لأي حد.</p>
+</main>
+<script>
+(function(){
+var f=document.getElementById('f'),ph=document.getElementById('ph'),go=document.getElementById('go'),out=document.getElementById('out');
+var DATA=null,LOADING=null;
+function normalize(raw){
+  var s=String(raw).replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660})
+                   .replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x6F0});
+  var d=s.replace(/\D/g,'');
+  if(d.indexOf('00')===0)d=d.slice(2);
+  if(d.indexOf('20')===0&&d.length===12)d='0'+d.slice(2);
+  else if(d.length===10&&d.charAt(0)==='1')d='0'+d;
+  return /^01[0125]\d{8}$/.test(d)?d:null}
+function sha256hex(t){
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){
+    return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
+function load(){
+  if(DATA)return Promise.resolve(DATA);
+  if(!LOADING)LOADING=fetch('entries.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){DATA={salt:j.salt||'',set:new Set(j.hashes||[])};return DATA}).catch(function(e){LOADING=null;throw e});
+  return LOADING}
+function show(cls,big,mask){
+  out.className='out show '+cls;out.innerHTML='';
+  var b=document.createElement('div');b.className='big';b.textContent=big;out.appendChild(b);
+  if(mask){var m=document.createElement('div');m.className='mask';m.textContent=mask;out.appendChild(m)}}
+f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var n=normalize(ph.value);
+  if(!n){show('bad','اكتب رقم موبايل مصري صحيح، زي 01012345678');return}
+  if(!(window.crypto&&crypto.subtle)){show('bad','المتصفح ده مش بيدعم الفحص. جرب متصفح تاني.');return}
+  go.disabled=true;
+  load().then(function(d){return sha256hex(d.salt+n).then(function(h){
+    if(d.set.has(h))show('ok','انت في السحب ✅',n.slice(0,3)+'****'+n.slice(-4));
+    else show('no','مش لاقيينك في سحب الأسبوع ده')})})
+  .catch(function(){show('bad','حصلت مشكلة في التحميل. جرب تاني كمان شوية.')})
+  .then(function(){go.disabled=false});
+});
+})();
+</script>
+</body>
+</html>
