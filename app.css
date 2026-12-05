@@ -22,3 +22,5 @@ html,body,#root{margin:0;min-height:100%}body{background:#0b0707}.an-root{--bg:#
 .an-opt.is-on{border-color:#ff6f3c;box-shadow:0 0 0 1px #ff6f3c}
 .an-search::placeholder,.an-field input::placeholder{color:#fff;opacity:.7}
 @media(max-width:600px){.an-fcard h3{font-size:17px}.an-fcard p{font-size:14px}.an-fcard .an-btn{font-size:14px}}
+.an-art.wa{background:linear-gradient(135deg,#3a0d08,#a82508)}
+.an-brand,.an-brand span{font-weight:800}
