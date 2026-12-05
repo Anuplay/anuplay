@@ -1,0 +1,56 @@
+name: Apply patch
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = check only, nothing is committed"
+        default: "false"
+permissions:
+  contents: write
+  pages: write
+concurrency: apply-patch
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply patch.json to app.js
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          pairs = json.load(open('patch.json', encoding='utf-8'))
+          src = open('app.js', encoding='utf-8', newline='').read()
+          for i, e in enumerate(pairs):
+              f, r = e['find'], e['replace']
+              if not f:
+                  sys.exit('pair %d: empty find' % i)
+              n = src.count(f)
+              if n != 1:
+                  sys.exit('pair %d: find string matched %d times, expected exactly 1' % (i, n))
+              src = src.replace(f, r)
+          if len(src) < 3000000:
+              sys.exit('app.js is suspiciously small, refusing')
+          open('app.js', 'w', encoding='utf-8', newline='').write(src)
+          print('applied %d pair(s)' % len(pairs))
+          PY
+      - name: Syntax check
+        run: node --check app.js
+      - name: Commit and push
+        if: ${{ inputs.dry_run != 'true' }}
+        run: |
+          N=$(python3 -c "import json;print(len(json.load(open('patch.json'))))")
+          echo "$(date -u +%FT%TZ) run ${{ github.run_id }} applied $N pair(s)" >> patch-log.txt
+          echo "[]" > patch.json
+          git config user.name "patch-bot"
+          git config user.email "patch-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply patch.json ($N pair(s)), run ${{ github.run_id }}"
+          git push origin HEAD:main
+      - name: Trigger Pages build
+        if: ${{ inputs.dry_run != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
