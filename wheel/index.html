@@ -91,9 +91,11 @@ function draw(){
   ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.textAlign='right';
   ctx.font='700 '+fs+'px "Noto Sans Arabic",system-ui,sans-serif';
   for(i=0;i<n;i++){
+    var ang=(((i+.5)*a+rot)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),flip=ang>Math.PI/2&&ang<3*Math.PI/2;
     ctx.save();ctx.rotate((i+.5)*a);
     ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=3;
-    ctx.fillText(short(items[i]),R-18,0);
+    if(flip){ctx.rotate(Math.PI);ctx.textAlign='left';ctx.fillText(short(items[i]),-(R-18),0)}
+    else{ctx.textAlign='right';ctx.fillText(short(items[i]),R-18,0)}
     ctx.restore()}
   ctx.beginPath();ctx.arc(0,0,34,0,7);ctx.fillStyle='#0b0707';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.stroke();
   ctx.restore();
