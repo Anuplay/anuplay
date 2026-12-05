@@ -1,6 +1,1 @@
-[
- {
-  "find": "function kW({p:i,go:u}){let[t,$]=",
-  "replace": "function kW({p:i,go:u}){(0,hi.useEffect)(()=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:\"product/\"+i.id,title:i.n,event:!0})}catch(e){}},[i.id]);let[t,$]="
- }
-]
+[]
