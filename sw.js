@@ -1,7 +1,7 @@
 /* Anuplay service worker.
    Network-first for the page shell and the app bundle so every future patch
    shows up immediately; cache-first only for icons and the manifest. */
-const CACHE = 'anuplay-v1';
+const CACHE = 'anuplay-v2';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 const NETWORK_FIRST = [/\/$/, /\/index\.html$/, /\/app\.js$/, /\/app\.css$/];
@@ -36,7 +36,7 @@ self.addEventListener('fetch', (event) => {
       const res = await fetch(req);
       if (res && res.ok) {
         const cache = await caches.open(CACHE);
-        cache.put(req, res.clone());
+        await cache.put(req, res.clone());
       }
       return res;
     })());
@@ -49,7 +49,7 @@ self.addEventListener('fetch', (event) => {
         const res = await fetch(req, { cache: 'no-store' });
         if (res && res.ok) {
           const cache = await caches.open(CACHE);
-          cache.put(req, res.clone());
+          await cache.put(req, res.clone());
         }
         return res;
       } catch (err) {
