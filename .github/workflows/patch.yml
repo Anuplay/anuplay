@@ -5,6 +5,9 @@ on:
       dry_run:
         description: "true = check only, nothing is committed"
         default: "false"
+  push:
+    paths:
+      - patch.json
 permissions:
   contents: write
   pages: write
@@ -42,6 +45,7 @@ jobs:
         if: ${{ inputs.dry_run != 'true' }}
         run: |
           N=$(python3 -c "import json;print(len(json.load(open('patch.json'))))")
+          if [ "$N" = "0" ]; then echo "nothing to apply"; exit 0; fi
           echo "$(date -u +%FT%TZ) run ${{ github.run_id }} applied $N pair(s)" >> patch-log.txt
           echo "[]" > patch.json
           git config user.name "patch-bot"
