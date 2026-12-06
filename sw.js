@@ -1,7 +1,10 @@
 /* Anuplay service worker.
    Network-first for the page shell and the app bundle so every future patch
-   shows up immediately; cache-first only for icons and the manifest. */
-const CACHE = 'anuplay-v2';
+   shows up immediately; cache-first only for icons and the manifest.
+   A stalled network falls back to the cached copy after TIMEOUT_MS so a slow
+   or hung request can never leave the app on a blank page. */
+const CACHE = 'anuplay-v3';
+const TIMEOUT_MS = 10000;
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 const NETWORK_FIRST = [/\/$/, /\/index\.html$/, /\/app\.js$/, /\/app\.css$/];
@@ -45,17 +48,20 @@ self.addEventListener('fetch', (event) => {
 
   if (NETWORK_FIRST.some((re) => re.test(path))) {
     event.respondWith((async () => {
-      try {
-        const res = await fetch(req, { cache: 'no-store' });
-        if (res && res.ok) {
-          const cache = await caches.open(CACHE);
-          await cache.put(req, res.clone());
-        }
+      const cache = await caches.open(CACHE);
+      const network = fetch(req, { cache: 'no-store' }).then((res) => {
+        if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
         return res;
+      });
+      try {
+        return await Promise.race([
+          network,
+          new Promise((resolve, reject) => setTimeout(() => reject(new Error('sw-timeout')), TIMEOUT_MS))
+        ]);
       } catch (err) {
         const hit = (await caches.match(req)) || (await caches.match('./index.html'));
         if (hit) return hit;
-        throw err;
+        return network;
       }
     })());
   }
