@@ -1,1 +1,14 @@
-[]
+[
+ {
+  "find": ",fit:\"cover\"}];function MW({go:i})",
+  "replace": ",fit:\"cover\",sold:!0}];function MW({go:i})"
+ },
+ {
+  "find": "onClick:function(){setSel(n)},style:{padding:\"8px\",boxSizing:\"border-box\",textAlign:\"center\"},children:[(0,f.jsx)(\"div\",{className:\"an-art has-img\",style:{aspectRatio:\"1/1\"},children:(0,f.jsx)(\"img\",{src:x.img,alt:x.t,loading:\"lazy\",style:{width:\"100%\",height:\"100%\",objectFit:x.fit,objectPosition:\"center\"}})}),",
+  "replace": "onClick:function(){setSel(n)},style:{padding:\"8px\",boxSizing:\"border-box\",textAlign:\"center\",position:\"relative\"},children:[x.sold?(0,f.jsx)(\"span\",{style:{position:\"absolute\",top:\"8px\",left:\"8px\",right:\"8px\",zIndex:3,background:\"#e11d48\",color:\"#fff\",fontSize:\"12px\",fontWeight:\"900\",lineHeight:\"1.2\",padding:\"5px 6px\",borderRadius:\"7px\",textAlign:\"center\",letterSpacing:\".4px\",boxShadow:\"0 2px 10px rgba(0,0,0,.5)\"},children:\"SOLD OUT \\u00b7 \\u062a\\u0645 \\u0627\\u0644\\u0628\\u064a\\u0639\"}):null,(0,f.jsx)(\"div\",{className:\"an-art has-img\",style:{aspectRatio:\"1/1\"},children:(0,f.jsx)(\"img\",{src:x.img,alt:x.t,loading:\"lazy\",style:{width:\"100%\",height:\"100%\",objectFit:x.fit,objectPosition:\"center\",opacity:x.sold?0.4:1}})}),"
+ },
+ {
+  "find": "(0,f.jsx)(\"h2\",{className:\"an-h1\",style:{fontSize:\"22px\",margin:\"12px 0 6px\"},children:LX[sel].t",
+  "replace": "LX[sel].sold?(0,f.jsx)(\"div\",{style:{display:\"inline-block\",background:\"#e11d48\",color:\"#fff\",fontWeight:\"900\",fontSize:\"13px\",padding:\"6px 12px\",borderRadius:\"8px\",margin:\"12px 0 0\",letterSpacing:\".4px\"},children:\"SOLD OUT \\u00b7 \\u062a\\u0645 \\u0627\\u0644\\u0628\\u064a\\u0639\"}):null,(0,f.jsx)(\"h2\",{className:\"an-h1\",style:{fontSize:\"22px\",margin:\"12px 0 6px\"},children:LX[sel].t"
+ }
+]
