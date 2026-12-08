@@ -25,3 +25,4 @@ html,body,#root{margin:0;min-height:100%}body{background:#0b0707}.an-root{--bg:#
 .an-art.wa{background:linear-gradient(135deg,#3a0d08,#a82508)}
 .an-brand,.an-brand span{font-weight:800}
 .an-art.is-wide{aspect-ratio:16/9}.an-art.is-wide.has-img img{object-fit:contain}
+.an-opts.is-wide{max-height:none}.an-opts.is-wide .an-opt{min-height:152px;justify-content:center}
