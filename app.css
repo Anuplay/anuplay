@@ -24,3 +24,4 @@ html,body,#root{margin:0;min-height:100%}body{background:#0b0707}.an-root{--bg:#
 @media(max-width:600px){.an-fcard h3{font-size:17px}.an-fcard p{font-size:14px}.an-fcard .an-btn{font-size:14px}}
 .an-art.wa{background:linear-gradient(135deg,#3a0d08,#a82508)}
 .an-brand,.an-brand span{font-weight:800}
+.an-art.is-wide{aspect-ratio:16/9}.an-art.is-wide.has-img img{object-fit:contain}
