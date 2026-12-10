@@ -26,3 +26,8 @@ html,body,#root{margin:0;min-height:100%}body{background:#0b0707}.an-root{--bg:#
 .an-brand,.an-brand span{font-weight:800}
 .an-art.is-wide{aspect-ratio:16/9}.an-art.is-wide.has-img img{object-fit:contain}
 .an-opts.is-wide{max-height:none}.an-opts.is-wide .an-opt{min-height:152px;justify-content:center}
+.an-adwrap{max-width:1100px;margin:0 auto;padding:12px 14px 0;box-sizing:border-box}
+.an-ad{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;background:#0b0a0a;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}
+.an-ad img{display:block;width:100%;height:auto}
+.an-ad-cta{position:absolute;top:10px;inset-inline-start:10px;background:linear-gradient(135deg,#ff6f3c,#c4263f);color:#fff;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45);white-space:nowrap}
+@media(max-width:430px){.an-adwrap{padding:10px 10px 0}.an-ad{border-radius:14px}.an-ad-cta{font-size:11px;padding:5px 9px}}
