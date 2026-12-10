@@ -3,7 +3,7 @@
    shows up immediately; cache-first only for icons and the manifest.
    A stalled network falls back to the cached copy after TIMEOUT_MS so a slow
    or hung request can never leave the app on a blank page. */
-const CACHE = 'anuplay-v10';
+const CACHE = 'anuplay-v11';
 const TIMEOUT_MS = 10000;
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
