@@ -31,3 +31,26 @@ html,body,#root{margin:0;min-height:100%}body{background:#0b0707}.an-root{--bg:#
 .an-ad img{display:block;width:100%;height:auto}
 .an-ad-cta{position:absolute;top:10px;inset-inline-start:10px;background:linear-gradient(135deg,#ff6f3c,#c4263f);color:#fff;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45);white-space:nowrap}
 @media(max-width:430px){.an-adwrap{padding:10px 10px 0}.an-ad{border-radius:14px}.an-ad-cta{font-size:11px;padding:5px 9px}}
+
+/* FF/PUBG banner: smaller banner, moving arrows, thin marquee strip */
+.an-adwrap.an-adff{max-width:980px}
+.an-adff .an-arw{position:absolute;display:flex;align-items:center;gap:3px;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.an-adff .an-arw i{display:block;width:9px;height:9px;border:0;border-right:2.5px solid #ffd166;border-bottom:2.5px solid #ffd166;border-radius:1.5px;opacity:0;animation:anChev 1.5s ease-in-out infinite}
+.an-adff .an-arw i:nth-child(2){animation-delay:.2s}
+.an-adff .an-arw i:nth-child(3){animation-delay:.4s}
+.an-adff .an-arw-a{top:29%;left:73%}
+.an-adff .an-arw-b{top:5%;left:75%}
+.an-adff .an-tick{display:block;overflow:hidden;background:linear-gradient(90deg,#5e0f1c,#c4263f 50%,#5e0f1c);border-top:1px solid rgba(255,255,255,.14)}
+.an-adff .an-tick-run{display:flex;width:max-content;animation:anTick 20s linear infinite;will-change:transform}
+.an-adff .an-tick-run>span{display:block;white-space:nowrap;color:#fff;font-size:11.5px;font-weight:700;padding:5px 18px;line-height:1.5}
+@keyframes anChev{0%{opacity:0;transform:translateX(6px) rotate(135deg)}30%{opacity:1}100%{opacity:0;transform:translateX(-6px) rotate(135deg)}}
+@keyframes anTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:430px){
+ .an-adwrap.an-adff{padding:10px 26px 0}
+ .an-adff .an-ad{border-radius:13px}
+ .an-adff .an-arw i{width:7px;height:7px;border-width:0 2px 2px 0}
+ .an-adff .an-arw-a{top:28%;left:70%}
+ .an-adff .an-arw-b{top:3.5%;left:50%}
+ .an-adff .an-tick-run>span{font-size:10.5px;padding:4px 14px}
+}
+@media(prefers-reduced-motion:reduce){.an-adff .an-tick-run{animation:none}.an-adff .an-arw i{animation:none;opacity:1;transform:rotate(135deg)}}
