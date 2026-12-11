@@ -34,12 +34,25 @@
 <script data-goatcounter="https://anuplay.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 (function(){
+  function anGC(path){
+    try{
+      if(window.goatcounter&&typeof window.goatcounter.count==='function'){window.goatcounter.count({path:path,event:true});return;}
+    }catch(e){}
+    var n=0,t=setInterval(function(){
+      n++;
+      try{
+        if(window.goatcounter&&typeof window.goatcounter.count==='function'){clearInterval(t);window.goatcounter.count({path:path,event:true});}
+      }catch(e){}
+      if(n>40)clearInterval(t);
+    },250);
+  }
   try{
     var install=document.getElementById('an-install');
     var btn=document.getElementById('an-install-btn');
     var hint=document.getElementById('an-install-hint');
     var x=document.getElementById('an-install-x');
     var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+    if(standalone)anGC('/app-open');
     if(standalone||!install)return;
     var ua=navigator.userAgent||'';
     var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -56,13 +69,15 @@
     });
     btn.addEventListener('click',function(){
       if(!deferred)return;
-      var p=deferred.prompt();
-      var choice=deferred.userChoice;
+      var d=deferred,pr=null;
       deferred=null;
+      try{pr=d.prompt();}catch(e){}
       hide();
-      if(choice&&choice.then)choice.then(function(){},function(){});
+      var done=function(r){if(r&&r.outcome==='accepted')anGC('/install-accept');};
+      if(pr&&pr.then)pr.then(done,function(){});
+      else if(d.userChoice&&d.userChoice.then)d.userChoice.then(done,function(){});
     });
-    window.addEventListener('appinstalled',hide);
+    window.addEventListener('appinstalled',function(){anGC('/install');hide();});
     x.addEventListener('click',hide);
     if(isIOS&&isSafari){hint.setAttribute('data-show','1');show();}
     if(window.matchMedia){
