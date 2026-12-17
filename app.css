@@ -64,3 +64,11 @@ html,body,#root{margin:0;min-height:100%}body{background:#0b0707}.an-root{--bg:#
 @media(prefers-reduced-motion:reduce){
  .an-adff .an-arw i{animation:none;opacity:1;transform:rotate(135deg)}
 }
+
+.an-offer{margin:14px 0 2px;padding:16px 16px 14px;border-radius:16px;border:1px solid #5a2210;background:linear-gradient(160deg,#1d0b08,#2a0d0c);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.an-offer-tag{display:inline-block;background:linear-gradient(135deg,#ff6f3c,#c4263f);color:#fff;font-weight:800;font-size:12.5px;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.an-offer-t{font-size:18px;font-weight:800;color:#fff;line-height:1.8}
+.an-offer-p{font-size:24px;font-weight:800;color:#f5b942;margin:4px 0 12px}
+.an-offer-p b{font-size:30px}
+.an-offer-btn{display:block;text-align:center;background:linear-gradient(135deg,#ff6f3c,#c4263f);color:#fff;font-weight:800;font-size:16px;padding:12px 14px;border-radius:12px;text-decoration:none}
+.an-offer-btn:active{opacity:.9}
