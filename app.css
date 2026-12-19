@@ -72,3 +72,11 @@ html,body,#root{margin:0;min-height:100%}body{background:#0b0707}.an-root{--bg:#
 .an-offer-p b{font-size:30px}
 .an-offer-btn{display:block;text-align:center;background:linear-gradient(135deg,#ff6f3c,#c4263f);color:#fff;font-weight:800;font-size:16px;padding:12px 14px;border-radius:12px;text-decoration:none}
 .an-offer-btn:active{opacity:.9}
+
+/* featured hero image on top of a product card */
+.an-pcard.has-hero{padding-top:0;overflow:hidden}
+.an-pcard.has-hero .an-art{margin:0 -8px;width:calc(100% + 16px);border-radius:13px 13px 0 0}
+.an-pcard.has-hero .an-pname{padding:0 2px}
+.an-ccard.has-hero{padding-top:0;overflow:hidden}
+.an-ccard.has-hero .an-art{margin:0 -8px;width:calc(100% + 16px);border-radius:13px 13px 0 0}
+.an-ccard.has-hero>span{padding:2px 4px 6px}
