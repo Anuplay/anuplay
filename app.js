@@ -90,6 +90,12 @@ function anuRedeem(c,done){
       .catch(function(){end(null)});
   }catch(e){end(null)}
 }
+function anuLogUse(c,prod,opt,pid,before,off,after,pct){
+  try{
+    var b=JSON.stringify({code:c,product:String(prod||""),option:String(opt||""),product_id:(pid==null?"":pid),before:Math.round(before||0),off:Math.round(off||0),after:Math.round(after||0),pct:Number(pct)||0,at:new Date().toISOString()});
+    fetch(ANU_API+"/used",{method:"POST",headers:{"content-type":"text/plain;charset=UTF-8"},body:b,keepalive:!0,cache:"no-store"}).catch(function(){});
+  }catch(e){}
+}
 function anuWaText(u){try{var s=String(u),k=s.indexOf("?text=");return k<0?"":decodeURIComponent(s.slice(k+6))}catch(e){return""}}
 function kW({p:i,go:u}){(0,hi.useEffect)(()=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:"product/"+i.id,title:i.n,event:!0})}catch(e){}},[i.id]);(0,hi.useEffect)(()=>{if(ANU_PREFILL){anuCheckCode(ANU_PREFILL,function(){sdcT(function(n){return n+1})})}},[]);let[t,$]=(0,hi.useState)((i.id===10070||i.id===10080)?0:-1),[ucOpen,sucOpen]=(0,hi.useState)(!1),[l,c]=(0,hi.useState)(""),[emf,semf]=(0,hi.useState)(""),[pwf,spwf]=(0,hi.useState)(""),[bd,sbd]=(0,hi.useState)(35),[dy,sdy]=(0,hi.useState)(1),[td,std]=(0,hi.useState)(0),[amt,samt]=(0,hi.useState)(""),[vl,svl]=(0,hi.useState)(""),[rch,srch]=(0,hi.useState)(""),[usd,susd]=(0,hi.useState)(""),[igg,sigg]=(0,hi.useState)(-1),[igb,sigb]=(0,hi.useState)(75),[igd,sigd]=(0,hi.useState)(1),[dcv,sdcv]=(0,hi.useState)(ANU_PREFILL),[dcT,sdcT]=(0,hi.useState)(0),n=i.c.some(s=>RW.includes(s)),e=i.c.some(s=>QW.includes(s)),a=t>=0?i.v[t]:null,tk=i.id===10050,ig=i.id===10051,igbn=Number(igb),igMin=igg>=0?IGGOALS[igg][1]:75,igBok=Number.isInteger(igbn)&&igbn>=igMin&&igbn<=5e3&&igbn%5===0,igTot=igBok?igbn*igd:0,igBad=!(igg>=0&&igBok),tr=i.id===10090,amv=Math.max(0,Number(String(amt).replace(/,/g,"."))),amvOk=isFinite(amv)&&amv>0,usdV=Math.max(0,Number(String(usd).replace(/,/g,"."))),usdOk=isFinite(usdV)&&usdV>0,usdEg=Math.round(usdV*65),rateP=td===0?1.5:0.5,rateS=td===0?"1.5%":"0.5%",dirS=td===0?"\u0645\u0646 \u0625\u0646\u0633\u062A\u0627\u0628\u0627\u064A \u0644\u0641\u0648\u062F\u0627\u0641\u0648\u0646 \u0643\u0627\u0634":"\u0645\u0646 \u0641\u0648\u062F\u0627\u0641\u0648\u0646 \u0643\u0627\u0634 \u0644\u0625\u0646\u0633\u062A\u0627\u0628\u0627\u064A",amP=Math.round(amv*100),feeP=(tr&&td===0)?(amP<=100000?1000:Math.round(amP*1.5/100)):Math.round(amP*rateP/100),totP=amP+feeP,fmtP=function(x){return(x/100).toFixed(2)},amS=fmtP(amP),feeS=fmtP(feeP),totS=fmtP(totP),rcy=(i.id===10037||i.id===10039||i.id===10052),vd=String(vl).replace(/\D/g,""),vlOk=/^01\d{9}$/.test(vd),rcT=String(rch).trim(),rcOk=/^\d{1,6}$/.test(rcT)&&Number(rcT)>=5,rcC=rcOk?Number(rcT)*100:0,rcPayS=rcOk?((Math.floor((rcC*15.5+5)/10))/100).toFixed(2):"",lk=l.trim(),lok=/^https?:\/\/([a-z0-9-]+\.)*tiktok\.com(?![a-z0-9.-])([\/?#:]\S*)?$/i.test(lk),isFFD=i.id===2730||i.id===2742,emv=String(emf).trim(),pwv=String(pwf).trim(),bn=Number(bd),bok=Number.isInteger(bn)&&bn>=35&&bn<=5e3&&bn%5===0,md=bok?Math.min(7,Math.ceil(bn/35)):1,de=Math.min(dy,md),ordAmt=a?PU(i.id,a.l,a.p):(rcy&&vlOk&&rcOk?Number(rcPayS):tr&&amvOk?totP/100:i.id===2741&&usdOk?usdEg:ig&&!igBad?igTot:tk&&bok&&lok?bn:(!i.wa&&!i.from&&i.min!=null&&i.min===i.max?PMIN(i.id,i.min):null)),dcn=String(dcv).trim().toUpperCase(),dcPct=anuCodePct(dcn),dcVal=anuCodeVal(dcn),dcState=anuCodeState(dcn),dcBase=ordAmt==null?0:Math.round(ordAmt*100),dcMax=anuCodeMax(dcn),dcOff=dcVal?(dcMax>0?Math.min(Math.round(dcBase*dcPct/100),Math.round(dcMax*100)):Math.round(dcBase*dcPct/100)):0,dcNet=dcBase-dcOff,R=`\u0623\u0647\u0644\u0627\u064B ${Ii}\u060C \u0639\u0627\u064A\u0632 \u0623\u0637\u0644\u0628:
 ${i.n}`;a&&(R+=`
@@ -123,7 +129,7 @@ amvOk?(0,f.jsxs)("div",{style:{display:"grid",gap:"8px",background:"var(--card)"
     try{w=window.open("","_blank")}catch(e){}
     anuRedeem(dcn,function(res){
       if(res===!0){
-        anuMarkCode(dcn);anuCodeEvent(dcn);
+        anuMarkCode(dcn);anuCodeEvent(dcn);anuLogUse(dcn,i.n,a?a.l:"",i.id,dcBase,dcOff,dcNet,dcPct);
         if(w){try{w.location.href=href;return}catch(e){}}
         window.location.href=href;
         return;
