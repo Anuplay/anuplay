@@ -13,12 +13,12 @@
   var css = `
   :host{all:initial}
   *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
-  .btn{position:fixed;right:16px;bottom:96px;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;
-    background:linear-gradient(135deg,#ff5a30,#c81b0d);box-shadow:0 10px 28px rgba(200,27,13,.45);z-index:2147483000;
+  .btn{position:fixed;left:18px;bottom:84px;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;
+    background:linear-gradient(135deg,#ff5a30,#c81b0d);box-shadow:0 6px 18px rgba(200,27,13,.5);z-index:2147483000;
     display:flex;align-items:center;justify-content:center;padding:0}
   .btn img{width:34px;height:34px;border-radius:50%;display:block}
   .btn:active{transform:scale(.96)}
-  .panel{position:fixed;right:12px;bottom:164px;width:min(92vw,360px);height:min(70vh,520px);z-index:2147483001;
+  .panel{position:fixed;left:12px;bottom:152px;width:min(92vw,360px);height:min(70vh,520px);z-index:2147483001;
     background:linear-gradient(160deg,#120707,#1d0a08 60%,#0b0404);border:1px solid rgba(255,110,70,.35);
     border-radius:18px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
   .panel.open{display:flex}
