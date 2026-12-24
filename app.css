@@ -80,3 +80,18 @@ html,body,#root{margin:0;min-height:100%}body{background:#0b0707}.an-root{--bg:#
 .an-ccard.has-hero{padding-top:0;overflow:hidden}
 .an-ccard.has-hero .an-art{margin:0 -8px;width:calc(100% + 16px);border-radius:13px 13px 0 0}
 .an-ccard.has-hero>span{padding:2px 4px 6px}
+
+
+/* Facebook ads preview controls */
+.an-fb-form{display:grid;gap:10px;margin-top:8px}
+.an-fb-target{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;color:var(--ink);line-height:1.6}
+.an-fb-range{width:100%;margin:8px 0 2px;accent-color:#ff6f3c;direction:ltr;cursor:pointer}
+.an-fb-budget-value{font-size:15px;font-weight:800;color:#ffb08a;text-align:right}
+.an-fb-result{margin:0;padding:10px 12px;border:1px solid rgba(255,111,60,.4);border-radius:10px;background:rgba(255,111,60,.08);color:#ffd0bb;font-size:13px;font-weight:700;line-height:1.75}
+.an-fb-total{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:800}
+.an-fb-total strong{color:#ffb08a;font-size:17px}
+
+@media(max-width:799px){.an-fb-prod{grid-template-columns:minmax(0,1fr)}.an-fb-prod>.an-prod-body{min-width:0;width:100%;box-sizing:border-box}.an-fb-prod .an-price.big{direction:rtl;overflow-wrap:anywhere}.an-fb-form,.an-fb-form>*{min-width:0;box-sizing:border-box}.an-fb-range{box-sizing:border-box}}
+
+.an-fb-prod .an-art,.an-pcard.fb-ad-card .an-art,.an-ccard.fb-ad-card .an-art{aspect-ratio:1/1}
+.an-pcard.fb-ad-card{grid-column:1/-1;justify-self:center;width:100%;max-width:320px;box-sizing:border-box}
