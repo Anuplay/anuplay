@@ -22,7 +22,7 @@ AnSteamSale=function(){
    (live&&!free)?(0,f.jsxs)("em",{className:"an-stsale-off",children:["-",g[4],"%"]}):null,
    (0,f.jsx)("img",{src:"./steam/"+g[0]+".jpg",alt:g[1],loading:"lazy"}),
    (0,f.jsx)("b",{className:"an-stsale-nm",children:g[1]}),
-   free?(0,f.jsx)("div",{className:"an-stsale-pr",children:(0,f.jsx)("b",{className:"an-stsale-free",children:"مجانية"})}):(0,f.jsxs)("div",{className:"an-stsale-pr",children:[(0,f.jsx)("b",{children:$u(live?pr:old)}),live?(0,f.jsx)("s",{children:$u(old)}):null]})
+   free?(0,f.jsx)("div",{className:"an-stsale-pr",children:(0,f.jsx)("b",{className:"an-stsale-free",children:"مجانية"})}):(0,f.jsxs)("div",{className:"an-stsale-pr",children:[(0,f.jsx)("b",{children:$u(live?pr:old)}),live?(0,f.jsx)("s",{children:$u(old)}):null]}),free?null:(0,f.jsx)("a",{className:"an-btn green",href:b4("أهلاً "+Ii+"، عايز أطلب من تخفيضات ستيم:\n"+g[1]+"\nالسعر: "+$u(live?pr:old)),target:"_blank",rel:"noopener noreferrer",children:"اطلب الآن"})
   ]},g[0]);
  }
  var paid=ANSTEAMGAMES.filter(function(g){return g[2]>0}),freeg=ANSTEAMGAMES.filter(function(g){return !(g[2]>0)});
