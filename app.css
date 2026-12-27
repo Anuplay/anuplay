@@ -125,3 +125,11 @@ html,body,#root{margin:0;min-height:100%}body{background:#0b0707}.an-root{--bg:#
 .an-tk-res-name{font-size:15px;font-weight:800;color:#ffb08a;margin-top:5px}
 .an-tk-res-ex{font-size:12px;font-weight:600;color:#cbb3a6;margin-top:4px;line-height:1.5}
 @media(max-width:430px){.an-tk-res-big{font-size:29px}}
+.an-tk-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.an-tk-col{padding:9px 6px 10px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+.an-tk-col.is-offer{background:rgba(255,111,60,.15);border-color:rgba(255,111,60,.6)}
+.an-tk-col-t{font-size:12px;font-weight:700;color:#cbb3a6}
+.an-tk-col .an-tk-res-big{font-size:25px;margin-top:3px}
+.an-tk-offer-tag{display:inline-block;font-size:11.5px;font-weight:800;color:#1a0b06;background:#ffb08a;border-radius:999px;padding:2px 9px}
+.an-tk-offer-sub{font-size:11.5px;font-weight:700;color:#ffd0bb;margin-top:3px}
+@media(max-width:520px){.an-tk-duo{grid-template-columns:1fr}.an-tk-col .an-tk-res-big{font-size:27px}}
