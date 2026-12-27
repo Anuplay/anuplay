@@ -119,3 +119,9 @@ html,body,#root{margin:0;min-height:100%}body{background:#0b0707}.an-root{--bg:#
 .an-stsale-card .an-btn{margin:auto 8px 10px;padding:9px 6px;font-size:13px;border-radius:10px;line-height:1.25;text-decoration:none}
 @media(min-width:700px){.an-stsale-card .an-btn{font-size:13.5px;padding:9px 8px}}
 @media(max-width:799px){.an-prod{grid-template-columns:minmax(0,1fr)}.an-prod>*{min-width:0}.an-opt{min-width:0}.an-opt small{max-width:100%;text-align:center;line-height:1.4}.an-opt small s{display:block;margin-left:0!important;margin-right:0!important}}
+.an-tk-res{margin:0;padding:14px 14px 15px;border:1px solid rgba(255,111,60,.55);border-radius:12px;background:#0d0605;box-shadow:inset 0 0 22px rgba(255,111,60,.07);text-align:center}
+.an-tk-res-lbl{font-size:12.5px;font-weight:700;color:#ffd0bb;opacity:.95}
+.an-tk-res-big{font-size:36px;font-weight:900;color:#fff;line-height:1.1;margin-top:4px;letter-spacing:.2px}
+.an-tk-res-name{font-size:15px;font-weight:800;color:#ffb08a;margin-top:5px}
+.an-tk-res-ex{font-size:12px;font-weight:600;color:#cbb3a6;margin-top:4px;line-height:1.5}
+@media(max-width:430px){.an-tk-res-big{font-size:29px}}
