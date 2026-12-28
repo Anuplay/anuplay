@@ -133,3 +133,6 @@ html,body,#root{margin:0;min-height:100%}body{background:#0b0707}.an-root{--bg:#
 .an-tk-offer-tag{display:inline-block;font-size:11.5px;font-weight:800;color:#1a0b06;background:#ffb08a;border-radius:999px;padding:2px 9px}
 .an-tk-offer-sub{font-size:11.5px;font-weight:700;color:#ffd0bb;margin-top:3px}
 @media(max-width:520px){.an-tk-duo{grid-template-columns:1fr}.an-tk-col .an-tk-res-big{font-size:27px}}
+.an-shp-b{display:inline-block;margin-inline-start:8px;background:rgba(18,183,106,.16);border:1px solid rgba(18,183,106,.5);color:#6ee7a8;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.an-price.big .an-shp-b{font-size:15px;padding:4px 12px;margin-inline-start:10px}
+.an-price s{font-weight:400}
